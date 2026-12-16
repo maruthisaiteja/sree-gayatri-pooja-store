@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #ffffff;
+  --bg-subtle: #f5f4f0;
+  --bg-sanctum: #120e0c;
+  --bg-kumkum: #6e1414;
+  --accent-brass: #c89b3c;
+  --accent-saffron: #d96b27;
+  --text-primary: #161210;
+  --text-muted: #57504b;
+  --hairline: rgba(22, 18, 16, 0.12);
+  --hairline-light: rgba(255, 255, 255, 0.14);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --text-heading: clamp(2.1rem, 3.6vw, 3.25rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-size: var(--text-body);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-style: normal;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle mineral stone grain texture for sanctum & kumkum surfaces */
+.texture-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+
+/* Chaverse-inspired rippling gold rings */
+@keyframes sacredRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.45);
+    opacity: 0;
+  }
+}
+
+.sacred-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgba(200, 155, 60, 0.35);
+  pointer-events: none;
+  animation: sacredRipple 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.sacred-ring-delay-1 {
+  animation-delay: 2s;
+}
+
+.sacred-ring-delay-2 {
+  animation-delay: 4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sacred-ring {
+    animation: none;
+    opacity: 0.25;
+  }
+}
+
+/* Crisp vertical un-curtain reveal */
+@keyframes crosshairReveal {
+  0% {
+    clip-path: inset(0% 0% 100% 0%);
+    opacity: 0.85;
+  }
+  100% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+  }
+}
+
+.crosshair-reveal {
+  animation: crosshairReveal 0.42s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
